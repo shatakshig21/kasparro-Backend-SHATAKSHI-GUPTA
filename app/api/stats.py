@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.core.db import get_db
 from app.core.models import ETLRun, NormalizedRecord
+from app.core.security import verify_api_key
 
 router = APIRouter()
 

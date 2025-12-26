@@ -4,6 +4,8 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 from app.core.db import get_db
 from app.core.models import NormalizedRecord
+from app.core.security import verify_api_key
+from fastapi import Depends
 
 router = APIRouter()
 
@@ -13,7 +15,9 @@ def get_data(
     limit: int = Query(10, le=100),
     source: str | None = None,
     db: Session = Depends(get_db),
+    _: str = Depends(verify_api_key)
 ):
+
     start = time.time()
 
     query = db.query(NormalizedRecord)
