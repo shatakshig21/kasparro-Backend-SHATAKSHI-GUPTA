@@ -1,0 +1,15 @@
+up:
+	docker compose up --build
+
+down:
+	docker compose down
+
+restart:
+	docker compose down
+	docker compose up --build
+
+logs:
+	docker compose logs -f
+
+etl:
+	docker compose exec api python -m app.ingestion.runner
